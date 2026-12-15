@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "lilacclient",
+	"version": "${version}",
+	"name": "LilacClient",
+	"description": "A Hypixel Skyblock Utility mod that's features are created, designed, and chosen by the community.",
+	"authors": [
+		"Pyus"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/Pyus/LilacClient"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/lilacclient/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.lilacclient.LilacClient"
+		],
+		"client": [
+			"com.lilacclient.client.LilacClient"
+		]
+	},
+	"mixins": [
+		"lilacclient.mixins.json",
+		{
+			"config": "lilacclient.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
