@@ -1,0 +1,69 @@
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+}
+
+
+.window {
+    width: 650px;
+    height: 400px;
+    padding: 0;
+    background-color: #100B13;
+    border: 1px solid #40202F;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+}
+
+/* Left navigation */
+.navbar {
+    width: 160px;
+    height: 100%;
+    padding: 16px;
+    background-color: #1C111B;
+    border-right: 1px solid #40202F;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Branding */
+.navbar h2 {
+    color: #E6B5CB;
+    font-size: 15px;
+}
+
+/* Navigation items */
+.nav-item {
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    color: #B9577D;
+    font-size: 11px;
+}
+
+/* Selected category */
+.nav-item.active {
+    background-color: #291522;
+    color: #E6B5CB;
+}
+
+/* Main content */
+.content {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.content h2 {
+    color: #E6B5CB;
+    font-size: 18px;
+}
+
+.content p {
+    color: #B9577D;
+    font-size: 10px;
+}
