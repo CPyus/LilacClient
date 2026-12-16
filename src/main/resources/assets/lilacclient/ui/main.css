@@ -7,12 +7,14 @@ body {
 
 
 .window {
-    width: 650px;
-    height: 400px;
+    width: 65vw;
+    height: 36vw;
+    max-width: 550px;
+    max-height: 340px;
     padding: 0;
     background-color: #100B13;
     border: 1px solid #40202F;
-    border-radius: 12px;
+    border-radius: 3px;
     display: flex;
     flex-direction: row;
     overflow: hidden;
@@ -20,9 +22,9 @@ body {
 
 /* Left navigation */
 .navbar {
-    width: 160px;
+    width: 130px;
     height: 100%;
-    padding: 16px;
+    padding: 12px;
     background-color: #1C111B;
     border-right: 1px solid #40202F;
     display: flex;
@@ -32,20 +34,20 @@ body {
 /* Branding */
 .navbar h2 {
     color: #E6B5CB;
-    font-size: 15px;
+    font-size: 12px;
 }
 
 /* Navigation items */
 .nav-item {
-    padding: 10px;
-    margin-bottom: 5px;
-    border-radius: 6px;
+    padding: 4px;
+    margin-bottom: 1px;
+    border-radius: 2px;
     color: #B9577D;
-    font-size: 11px;
+    font-size: 8px;
 }
 
 /* Selected category */
-.nav-item.active {
+.nav-item.selected {
     background-color: #291522;
     color: #E6B5CB;
 }
@@ -53,17 +55,70 @@ body {
 /* Main content */
 .content {
     flex: 1;
-    padding: 20px;
+    padding: 15px;
     display: flex;
     flex-direction: column;
 }
 
+.content h1 {
+    color: #E6B5CB;
+    font-size: 20px;
+}
+
 .content h2 {
     color: #E6B5CB;
-    font-size: 18px;
+    font-size: 12px;
 }
 
 .content p {
     color: #B9577D;
+    font-size: 8px;
+}
+
+.feature-toggle {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 14px;
+    margin-top: 12px;
+
+    background-color: #1C111B;
+    border: 1px solid #40202F;
+    border-radius: 7px;
+}
+
+.feature-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.feature-toggle p {
+    margin: 0;
+}
+
+.feature-name {
+    color: #E6B5CB;
     font-size: 10px;
+}
+
+.feature-description {
+    color: #B9577D;
+    font-size: 9px;
+}
+
+.feature-status {
+    color: #B9577D;
+    font-size: 10px;
+}
+
+.feature-toggle.enabled {
+    background-color: #291522;
+    border-color: #B9577D;
+}
+
+.feature-toggle.enabled .feature-status {
+    color: #E6B5CB;
 }

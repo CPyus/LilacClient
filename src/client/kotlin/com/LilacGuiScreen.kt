@@ -1,3 +1,4 @@
+
 package com.lilacclient.client.gui
 
 import net.sbo.guilib.core.dom.component
@@ -6,27 +7,121 @@ import net.sbo.guilib.fabric.GuiLib
 
 object LilacGuiScreen {
 
-    
-private val App = component("LilacClient") {
-    div(className = "window") {
+    private enum class page {
+        HOME,
+        HUD_EDITOR,
+        MISC,
+        QOL
+    }
 
-        // Sidebar
-        div(className = "navbar") {
-            h2 { +"LILAC CLIENT" }
+    private fun NodeBuilder.renderPage(
+        selectedPage: page,
+        disableFireOverlay: Boolean,
+        setDisableFireOverlay: (Boolean) -> Unit
+    ) {
+        when (selectedPage) {
+            page.HOME -> {
+                scroll {
+                    h1 { +"Thank you for supporting Lilac Client!" }
 
-            div(className = "nav-item active") {
-                +"Utility"
+                    h2 { +"Client Info" }
+                    p { +"Version 0.1.0" }
+                    p { +"Latest update: Initial Development Release" }
+
+                    h2 { +"Latest Changelog" }
+                    p { +"- Initial GUI Implementation" }
+                    p { +"- Added Sidebar Navigation" }
+                    p { +"- Created Features Category" }
+
+                    h2 { +"Credits" }
+                    p { +"Developer: Pyus" }
+                    p { +"GUI Library: SBO GuiLib" }
+                }
+            }
+
+            page.HUD_EDITOR -> {
+                h2 { +"HUD Editor & Features" }
+                p { +"Edit your HUD elements and customize their appearance." }
+            }
+
+            page.MISC -> {
+                h2 { +"Miscellaneous" }
+                p { +"Various utility features for your SkyBlock experience." }
+            }
+
+            page.QOL -> {
+                h2 { +"Quality of Life Features" }
+                p { +"Enhance your gameplay with these convenient features." }
+
+                div(
+                    className = if (disableFireOverlay) "feature-toggle enabled" else "feature-toggle",
+                    onClick = { setDisableFireOverlay(!disableFireOverlay) }
+                ) {
+                    div(className = "feature-info") {
+                        p(className = "feature-name") {
+                            +"Disable Fire Overlay"
+                        }
+
+                        p(className = "feature-description") {
+                            +"Toggle the fire overlay on and off for a clearer view. Suggested by @TheLunarSamurai_1"
+                        }
+                    }
+
+                    p(className = "feature-status") {
+                        +if (disableFireOverlay) "ON" else "OFF"
+                    }
+                }
             }
         }
+    }
 
-        // Main content
-        div(className = "content") {
-            h2 { +"Utility" }
-            p { +"Your community-driven SkyBlock toolkit." }
+    private val App = component("LilacClient") {
+        var currentPage by useState(page.HOME)
+        var disableFireOverlay by useState(false)
+
+        div(className = "window") {
+
+            // Sidebar
+            div(className = "navbar") {
+                h2 { +"LILAC CLIENT" }
+
+                div(
+                    className = if (currentPage == page.HOME) "nav-item selected" else "nav-item",
+                    onClick = { currentPage = page.HOME }
+                ) {
+                    +"Home"
+                }
+
+                div(
+                    className = if (currentPage == page.HUD_EDITOR) "nav-item selected" else "nav-item",
+                    onClick = { currentPage = page.HUD_EDITOR }
+                ) {
+                    +"HUD Editor & Features"
+                }
+
+                div(
+                    className = if (currentPage == page.MISC) "nav-item selected" else "nav-item",
+                    onClick = { currentPage = page.MISC }
+                ) {
+                    +"Misc."
+                }
+
+                div(
+                    className = if (currentPage == page.QOL) "nav-item selected" else "nav-item",
+                    onClick = { currentPage = page.QOL }
+                ) {
+                    +"QOL Features"
+                }
+            }
+
+            // Main content
+            div(className = "content") {
+                renderPage(currentPage, disableFireOverlay) {
+                    disableFireOverlay = it
+                }
+            }
         }
     }
-}
-
 
     @JvmStatic
     fun open() {
