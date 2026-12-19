@@ -1,6 +1,7 @@
 package com.lilacclient.client;
 
 import com.lilacclient.client.gui.LilacGuiManager;
+import com.lilacclient.client.hud.KeystrokesHud;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -13,14 +14,14 @@ import net.minecraft.resources.Identifier;
 
 import org.lwjgl.glfw.GLFW;
 
-public class LilacClient implements ClientModInitializer { 
+public class LilacClient implements ClientModInitializer {
 
-    public static final KeyMapping.Category CATEGORY = 
+    public static final KeyMapping.Category CATEGORY =
         KeyMapping.Category.register(
             Identifier.fromNamespaceAndPath("lilacclient", "main")
-        ); 
+        );
 
-    public static final KeyMapping OPEN_GUI = 
+    public static final KeyMapping OPEN_GUI =
         KeyMappingHelper.registerKeyMapping(
             new KeyMapping(
                 "key.lilacclient.open_gui",
@@ -32,6 +33,8 @@ public class LilacClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+
+        KeystrokesHud.INSTANCE.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_GUI.consumeClick()) {
